@@ -1,0 +1,91 @@
+[
+  {
+    "id": "PM-FASAL-BIMA-YOJANA",
+    "name": "Pradhan Mantri Fasal Bima Yojana",
+    "category": "Insurance",
+    "description": "Comprehensive crop insurance scheme providing financial support to farmers in case of crop failure due to natural calamities, pests & diseases.",
+    "benefits": [
+      "Coverage for all food & oilseed crops",
+      "Premium subsidy up to 90%",
+      "Quick claim settlement within 60 days",
+      "Protection against multiple risks"
+    ],
+    "eligibility": [
+      "All farmers including sharecroppers and tenant farmers",
+      "Must have insurable interest in the crop",
+      "Notification of cropping season"
+    ],
+    "howToApply": "Apply through banks, CSCs, or agriculture department portal with land records and Aadhaar."
+  },
+  {
+    "id": "KISAN-CREDIT-CARD",
+    "name": "Kisan Credit Card (KCC)",
+    "category": "Loan",
+    "description": "Institutional credit support to farmers for crop production, post-harvest expenses, and maintenance of farm assets.",
+    "benefits": [
+      "Credit limit up to ₹3 lakh",
+      "Interest subsidy of 2%",
+      "Flexible repayment",
+      "Coverage for allied activities"
+    ],
+    "eligibility": [
+      "Farmers - individual/joint borrowers",
+      "Tenant farmers & oral lessees",
+      "Self Help Groups or Joint Liability Groups"
+    ],
+    "howToApply": "Visit nearest bank branch with land documents, Aadhaar, and passport size photos."
+  },
+  {
+    "id": "PM-KISAN-SAMMAN-NIDHI",
+    "name": "PM-KISAN Samman Nidhi",
+    "category": "Subsidy",
+    "description": "Direct income support of ₹6000 per year to all farmer families in three equal installments.",
+    "benefits": [
+      "₹2000 every 4 months",
+      "Direct bank transfer",
+      "No documentation hassle",
+      "Covers all landholding farmers"
+    ],
+    "eligibility": [
+      "All landholding farmer families",
+      "Valid Aadhaar card",
+      "Bank account linked to Aadhaar"
+    ],
+    "howToApply": "Register online at pmkisan.gov.in or visit local agriculture office with Aadhaar and bank details."
+  },
+  {
+    "id": "SOIL-HEALTH-CARD",
+    "name": "Soil Health Card Scheme",
+    "category": "Subsidy",
+    "description": "Free soil testing and recommendations for nutrient management to improve soil health and productivity.",
+    "benefits": [
+      "Free soil testing every 3 years",
+      "Customized fertilizer recommendations",
+      "Reduced input costs",
+      "Improved crop productivity"
+    ],
+    "eligibility": [
+      "All farmers owning agricultural land",
+      "Both individual and institutional farmers"
+    ],
+    "howToApply": "Contact local agriculture office or Krishi Vigyan Kendra (KVK) for soil sample collection."
+  },
+  {
+    "id": "AGRICULTURE-INFRASTRUCTURE-FUND",
+    "name": "Agriculture Infrastructure Fund",
+    "category": "Loan",
+    "description": "Medium to long-term debt financing for investment in viable post-harvest management infrastructure and community farming assets.",
+    "benefits": [
+      "Loan up to ₹2 crore",
+      "Interest subvention of 3%",
+      "Credit guarantee coverage",
+      "Moratorium period available"
+    ],
+    "eligibility": [
+      "Farmers, PACS, FPOs, Agri-entrepreneurs",
+      "State Agencies/APMCs",
+      "Cooperative Societies"
+    ],
+    "howToApply": "Apply through banks or NABARD with project report and land documents."
+  }
+]

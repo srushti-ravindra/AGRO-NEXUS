@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 transition duration-300;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border border-slate-300 dark:border-slate-600 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 dark:text-slate-200 transition duration-300;
+  }
+
+  .glass-card {
+    @apply bg-white/60 dark:bg-slate-800/60 backdrop-blur-xl shadow-lg rounded-2xl p-6;
+  }
+
+  .section-padding {
+    @apply py-20 px-6;
+  }
+
+  .container-custom {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .heading {
+    @apply font-bold tracking-tight;
+  }
+
+  .body-text {
+    @apply text-slate-600 dark:text-slate-300 leading-relaxed;
+  }
+
+  /* Custom Scrollbar Styles */
+  .chat-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .chat-scrollbar::-webkit-scrollbar-track {
+    @apply bg-slate-200 dark:bg-slate-700 rounded-full;
+  }
+
+  .chat-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-emerald-500 dark:bg-emerald-500 rounded-full;
+    transition: background-color 0.2s ease;
+  }
+
+  .chat-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-emerald-600 dark:bg-emerald-400;
+  }
+
+  /* Firefox scrollbar */
+  .chat-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #10b981 #e2e8f0;
+  }
+
+  .dark .chat-scrollbar {
+    scrollbar-color: #10b981 #334155;
+  }
+}

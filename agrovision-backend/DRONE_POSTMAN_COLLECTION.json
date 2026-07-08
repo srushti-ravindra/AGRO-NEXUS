@@ -1,0 +1,153 @@
+{
+  "info": {
+    "name": "AgroVision - Drone Analysis Integration",
+    "description": "Complete drone analysis flow: Node.js → Flask → Gemini",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "default"
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "default"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Login (Get Token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const jsonData = pm.response.json();",
+              "    pm.collectionVariables.set('auth_token', jsonData.token);",
+              "    console.log('Token saved:', jsonData.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"farmer@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "2. Analyze Drone Image (Full Flow)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": "drone_image.jpg",
+              "description": "Upload your drone image here"
+            },
+            {
+              "key": "lat",
+              "value": "12.9716",
+              "type": "text",
+              "description": "Latitude (optional)"
+            },
+            {
+              "key": "lon",
+              "value": "77.5946",
+              "type": "text",
+              "description": "Longitude (optional)"
+            },
+            {
+              "key": "cropType",
+              "value": "Wheat",
+              "type": "text",
+              "description": "Crop type (optional)"
+            },
+            {
+              "key": "area",
+              "value": "2.5",
+              "type": "text",
+              "description": "Field area in hectares (optional)"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/drone/analyze-drone",
+          "host": ["{{base_url}}"],
+          "path": ["api", "drone", "analyze-drone"]
+        },
+        "description": "Complete drone analysis:\n1. Sends image to Flask microservice\n2. Gets SAM segmentation\n3. Generates Gemini AI report\n4. Saves to MongoDB\n5. Returns comprehensive response"
+      }
+    },
+    {
+      "name": "3. Check Flask Service Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8002/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8002",
+          "path": ["health"]
+        },
+        "description": "Verify Flask microservice is running"
+      }
+    },
+    {
+      "name": "4. Legacy NDVI Analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{auth_token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": "drone_image.jpg"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/drone/ndvi",
+          "host": ["{{base_url}}"],
+          "path": ["api", "drone", "ndvi"]
+        },
+        "description": "Legacy NDVI endpoint (backward compatibility)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "info": {
+    "name": "Drone Segmentation API",
+    "description": "Flask microservice for SAM-based drone image segmentation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8002/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8002",
+          "path": ["health"]
+        },
+        "description": "Check if the service is running and SAM model is loaded"
+      }
+    },
+    {
+      "name": "Segment Drone Image",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "image",
+              "type": "file",
+              "src": "drone.jpg",
+              "description": "Upload your drone image here"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:8002/segment-drone-image",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8002",
+          "path": ["segment-drone-image"]
+        },
+        "description": "Segments drone image and returns classification summary with base64 encoded segmented image"
+      }
+    },
+    {
+      "name": "Generate Drone Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"segmentation_json\": {\n    \"healthy\": 40.5,\n    \"mature\": 25.1,\n    \"dry\": 10.0,\n    \"soil\": 20.4,\n    \"water\": 4.0,\n    \"other\": 0.0\n  },\n  \"location\": {\n    \"lat\": 12.9716,\n    \"lon\": 77.5946\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8002/generate-drone-report",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8002",
+          "path": ["generate-drone-report"]
+        },
+        "description": "Generates AI-powered agricultural report using Gemini 1.5 Flash based on segmentation data"
+      }
+    },
+    {
+      "name": "Root Endpoint",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8002/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8002",
+          "path": [""]
+        },
+        "description": "Get service information and available endpoints"
+      }
+    }
+  ]
+}
