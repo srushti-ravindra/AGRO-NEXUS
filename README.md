@@ -684,7 +684,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 👥 Authors
 
-- **Syed Musadiq** - *Lead Developer* - [GitHub](https://github.com/SyedMusadiq07)
+- **Srushti Ravindra** - *Lead Developer* 
 
 ---
 
@@ -697,11 +697,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ---
 
-## 📞 Support
 
-For issues, questions, or suggestions:
-- **Open an Issue**: [GitHub Issues](https://github.com/SyedMusadiq07/AGRO-VISION/issues)
-- **Email**: syedmusadiq07@example.com
 
 ---
 
@@ -744,8 +740,4 @@ For issues, questions, or suggestions:
 
 **🌾 Empowering Farmers with AI-Driven Agricultural Intelligence**
 
-Made with ❤️ by [Syed Musadiq](https://github.com/SyedMusadiq07)
 
-⭐ Star this repo if you find it helpful!
-
-</div>
